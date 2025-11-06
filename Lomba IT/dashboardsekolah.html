@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard Sekolah - MBGsecure</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F7F5F0;
+            color: #002366;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #002366 0%, #0F52BA 100%);
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-section h2 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-section p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .menu-section {
+            padding: 15px 0;
+        }
+
+        .menu-title {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 20px;
+            margin-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .menu-item.active {
+            border-left: 4px solid #C0B2A0;
+        }
+
+        .menu-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        .logout-btn {
+            margin: 0 20px 25px 20px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            background: rgba(231, 76, 60, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .logout-btn i {
+            margin-right: 12px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(231, 76, 60, 0.3);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header-left h1 {
+            color: #002366;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .header-left p {
+            color: #C0B2A0;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            width: 300px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: none;
+            width: 100%;
+            font-size: 14px;
+            color: #002366;
+        }
+
+        .search-box input::placeholder {
+            color: #C0B2A0;
+        }
+
+        .search-box i {
+            color: #C0B2A0;
+            margin-right: 10px;
+        }
+
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: #002366;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            border-color: #0F52BA;
+            transform: translateY(-2px);
+        }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px 8px 8px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            border-color: #0F52BA;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0F52BA, #002366);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-info .name {
+            color: #002366;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info .role {
+            color: #C0B2A0;
+            font-size: 12px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(15, 82, 186, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            color: #C0B2A0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-icon.blue {
+            background: rgba(15, 82, 186, 0.1);
+            color: #0F52BA;
+        }
+        .stat-icon.green {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        .stat-value {
+            color: #002366;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #002366;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Menu Harian */
+        .menu-today {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .menu-date {
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 10px;
+        }
+
+        .menu-items {
+            color: #002366;
+            line-height: 1.6;
+        }
+
+        .schedule-time {
+            background: #e8f4fc;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #0F52BA;
+        }
+
+        /* Absensi Form */
+        .attendance-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .attendance-form input, .attendance-form button {
+            padding: 12px 15px;
+            border: 2px solid rgba(192, 178, 160, 0.3);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .attendance-form input::placeholder {
+            color: #C0B2A0;
+        }
+
+        .attendance-form button {
+            background: linear-gradient(135deg, #0F52BA, #002366);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .attendance-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 82, 186, 0.3);
+        }
+
+        /* Notifikasi */
+        .notification-card {
+            background: white;
+            border-left: 4px solid #e74c3c;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .notification-title {
+            font-weight: 600;
+            color: #002366;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notification-body {
+            color: #C0B2A0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .notification-time {
+            color: #C0B2A0;
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: right;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            #menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 200;
+                font-size: 24px;
+                color: #002366;
+            }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        #menu-toggle { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <div id="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div>
+            <div class="logo-section">
+                <h2><i class="fas fa-school"></i> SMA 2 Malang</h2>
+                <p>Program MBG</p>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">MENU UTAMA</div>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-utensils"></i> Menu & Jadwal
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-clipboard-check"></i> Absensi Siswa
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-file-alt"></i> Riwayat Laporan
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-bell"></i> Notifikasi Pusat
+                    <span class="notification-badge">3</span>
+                </a>
+            </div>
+        </div>
+        <a href="#" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Keluar
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">
+                <h1>Dashboard Sekolah</h1>
+                <p>SDN 1 Malang • Program MBG</p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari data...">
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">SMA</div>
+                    <div class="user-info">
+                        <div class="name">Admin Sekolah</div>
+                        <div class="role">SMA 2 Malang</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats: Jumlah Siswa -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">Jumlah Siswa Penerima</div></div>
+                    <div class="stat-icon green">
+                        <i class="fas fa-users"></i>
+                    </div>
+                </div>
+                <div class="stat-value">248</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">Kehadiran Hari Ini</div></div>
+                    <div class="stat-icon blue">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-value">242</div>
+            </div>
+        </div>
+
+        <!-- Menu & Jadwal -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Menu Makan Siang Hari Ini</div>
+            </div>
+            <div class="menu-today">
+                <div class="menu-date">Kamis, 06 November 2025</div>
+                <div class="menu-items">
+                    Nasi Putih<br>
+                    Ayam Goreng Rempah<br>
+                    Sayur Asem<br>
+                    Pisang Ambon<br>
+                    Air Putih
+                </div>
+            </div>
+            <div class="schedule-time">
+                Jadwal Pengiriman: 11.00 - 11.30 WIB
+            </div>
+        </div>
+
+        <!-- Form Absensi -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Absensi Penerimaan Makanan</div>
+            </div>
+            <p style="margin-bottom: 15px; color: #C0B2A0; font-size: 14px;">
+                Masukkan jumlah siswa yang menerima makanan hari ini.
+            </p>
+            <form class="attendance-form" id="attendanceForm">
+                <input type="number" placeholder="Jumlah siswa hadir (max 248)" min="0" max="248" required>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Kirim Absensi
+                </button>
+            </form>
+        </div>
+
+        <!-- Riwayat Laporan -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Riwayat Laporan Pelaksanaan</div>
+            </div>
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; padding:12px; color:#002366; font-weight:600; background:#f8f7f5;">Tanggal</th>
+                        <th style="text-align:left; padding:12px; color:#002366; font-weight:600; background:#f8f7f5;">Jumlah Siswa</th>
+                        <th style="text-align:left; padding:12px; color:#002366; font-weight:600; background:#f8f7f5;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee;">05/11/2025</td>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee;">245</td>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee; color:#2ecc71;">✓ Diverifikasi</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee;">04/11/2025</td>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee;">240</td>
+                        <td style="padding:14px 12px; border-bottom:1px solid #eee; color:#2ecc71;">✓ Diverifikasi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Notifikasi Pusat -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Notifikasi dari Pusat (MBG/BGN)</div>
+            </div>
+            <div class="notification-card">
+                <div class="notification-title">
+                    <i class="fas fa-exclamation-circle" style="color:#e74c3c;"></i>
+                    Perubahan Jadwal Pengiriman
+                </div>
+                <div class="notification-body">
+                    Pengiriman makanan besok (Jumat, 07/11) akan dimajukan pukul 10.30 WIB karena acara sekolah.
+                </div>
+                <div class="notification-time">2 jam yang lalu</div>
+            </div>
+            <div class="notification-card">
+                <div class="notification-title">
+                    <i class="fas fa-info-circle" style="color:#3498db;"></i>
+                    Pengingat Verifikasi
+                </div>
+                <div class="notification-body">
+                    Harap segera kirim laporan absensi hari ini sebelum pukul 14.00 WIB.
+                </div>
+                <div class="notification-time">5 jam yang lalu</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => sidebar.classList.toggle('active'));
+            }
+
+            // Form Absensi
+            const form = document.getElementById('attendanceForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const jumlah = form.querySelector('input').value;
+                    if (jumlah > 248) {
+                        alert('Jumlah tidak boleh melebihi total siswa (248)');
+                        return;
+                    }
+                    alert(`Absensi berhasil dikirim!\nJumlah siswa: ${jumlah}`);
+                    form.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

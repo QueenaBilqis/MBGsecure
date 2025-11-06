@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dashboard Siswa - Makan Siang MBG</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f8f4e9 100%);
+            color: #2c3e50;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header h1 {
+            color: #2980b9;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 15px;
+        }
+
+        /* Kartun Snoopy gaya */
+        .snoopy {
+            position: absolute;
+            right: -50px;
+            top: -35px;
+            width: 100px;
+            opacity: 0.95;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: #3498db;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #3498db;
+        }
+
+        /* Menu Siang */
+        .menu-lunch {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .menu-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+
+        .menu-items {
+            font-size: 16px;
+            color: #283593;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* Jadwal */
+        .schedule-time {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2980b9;
+            text-align: center;
+            background: #e8f4fc;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        /* Presensi */
+        .attendance-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .attendance-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .attendance-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .attendance-status {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+            color: #27ae60;
+            font-weight: 500;
+        }
+
+        /* Riwayat */
+        .history-list {
+            list-style: none;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .history-date {
+            font-weight: 500;
+            color: #2980b9;
+        }
+
+        .history-status {
+            background: #e8f5e9;
+            color: #27ae60;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Polling */
+        .poll-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .poll-form label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .poll-form select, .poll-form textarea {
+            padding: 14px;
+            border: 2px solid #dce6f1;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .poll-form button {
+            padding: 14px;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .poll-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .snoopy {
+                width: 80px;
+                right: -30px;
+                top: -25px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Halo! </h1>
+            <p>Dashboard Siswa - MBGsecure oleh MIT : Mawangcatya Information Technology</p>
+            <!-- Kartun Snoopy gaya (SVG sederhana) -->
+            <svg class="snoopy" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="35" fill="#B0E0E6"/>
+                <circle cx="40" cy="42" r="7" fill="white"/>
+                <circle cx="60" cy="42" r="7" fill="white"/>
+                <circle cx="40" cy="42" r="3.5" fill="black"/>
+                <circle cx="60" cy="42" r="3.5" fill="black"/>
+                <path d="M 45 58 Q 50 63, 55 58" stroke="#333" stroke-width="2" fill="none"/>
+                <circle cx="50" cy="30" r="12" fill="#FFD700"/>
+                <circle cx="50" cy="30" r="6" fill="#FFA500"/>
+            </svg>
+        </div>
+
+        <!-- Menu Makan Siang Hari Ini -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-sun"></i> Menu Makan Siang Hari Ini
+            </div>
+            <div class="menu-lunch">
+                <div class="menu-title">Kamis, 06 November 2025</div>
+                <div class="menu-items">
+                    Nasi Putih<br>
+                    Ayam Goreng Rempah<br>
+                    Sayur Asem<br>
+                    Pisang Ambon<br>
+                    Air Putih
+                </div>
+            </div>
+        </div>
+
+        <!-- Jadwal Pembagian Makan Siang -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-clock"></i> Jadwal Makan Siang
+            </div>
+            <div class="schedule-time">
+                12.00 - 13.00 WIB
+            </div>
+        </div>
+
+        <!-- Presensi Penerimaan Makan Siang -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-check-circle"></i> Presensi Makan Siang
+            </div>
+            <button id="attendanceBtn" class="attendance-btn">
+                <i class="fas fa-hand-point-right"></i> Saya Sudah Makan Siang Hari Ini!
+            </button>
+            <div id="attendanceStatus" class="attendance-status" style="display: none;">
+                ✅ Terima kasih! Presensi makan siangmu telah tercatat.
+            </div>
+        </div>
+
+        <!-- Riwayat Penerimaan Makan Siang -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-history"></i> Riwayat Makan Siang
+            </div>
+            <ul class="history-list">
+                <li class="history-item">
+                    <div class="history-date">Rabu, 05 Nov 2025</div>
+                    <div class="history-status">Sudah Makan</div>
+                </li>
+                <li class="history-item">
+                    <div class="history-date">Selasa, 04 Nov 2025</div>
+                    <div class="history-status">Sudah Makan</div>
+                </li>
+                <li class="history-item">
+                    <div class="history-date">Senin, 03 Nov 2025</div>
+                    <div class="history-status">Sudah Makan</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Polling Menu Makan Siang -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-poll"></i> Pilih Menu Makan Siang Favoritmu!
+            </div>
+            <p style="margin-bottom: 15px; color: #7f8c8d; font-size: 14px;">
+                Pilih menu makan siang yang ingin kamu makan minggu depan! 😋
+            </p>
+            <form class="poll-form" id="pollForm">
+                <div>
+                    <label>Menu Makan Siang Favorit</label>
+                    <select required>
+                        <option value="">Pilih menu favoritmu</option>
+                        <option value="nasi-goreng">Nasi Goreng Kampung</option>
+                        <option value="mie-ayam">Mie Ayam</option>
+                        <option value="soto-ayam">Soto Ayam</option>
+                        <option value="gado-gado">Gado-Gado</option>
+                        <option value="nasi-ayam-kecap">Nasi Ayam Kecap</option>
+                        <option value="nasi-bakar-ayam">Nasi Bakar Ayam</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Saran untuk Menu Makan Siang</label>
+                    <textarea placeholder="Contoh: Tambahkan lebih banyak sayur, kurangi rasa manis, dll." rows="2"></textarea>
+                </div>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i> Kirim Pilihanmu
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const attendanceBtn = document.getElementById('attendanceBtn');
+            const attendanceStatus = document.getElementById('attendanceStatus');
+
+            // Presensi Makan Siang
+            attendanceBtn.addEventListener('click', function () {
+                if (confirm('Apakah kamu sudah makan siang hari ini?')) {
+                    attendanceBtn.disabled = true;
+                    attendanceBtn.innerHTML = '<i class="fas fa-check"></i> Sudah Makan Siang';
+                    attendanceStatus.style.display = 'block';
+                    // Di versi nyata: kirim ke server
+                }
+            });
+
+            // Polling
+            const pollForm = document.getElementById('pollForm');
+            if (pollForm) {
+                pollForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    alert('Terima kasih! Pilihanmu akan membantu kami membuat menu yang lebih enak!');
+                    pollForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio - Game Developer & Python Programmer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Cherry-inspired color palette */
+    :root {
+      --dark-cherry: #561c24;
+      --medium-cherry: #6d2932;
+      --light-beige: #c7b7a3;
+      --very-light-beige: #e8d8c4;
+    }
+
+    body {
+      background-color: var(--dark-cherry);
+      color: var(--very-light-beige);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decorative floating images */
+    .decoration {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .decoration:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+    .decoration:nth-child(2) { top: 20%; right: 10%; animation-delay: 2s; }
+    .decoration:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 4s; }
+    .decoration:nth-child(4) { bottom: 10%; right: 15%; animation-delay: 1s; }
+    .decoration:nth-child(5) { top: 50%; left: 5%; animation-delay: 3s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    a {
+      color: var(--light-beige);
+      text-decoration: underline;
+    }
+
+    header.hero {
+      background: linear-gradient(90deg, var(--dark-cherry), var(--medium-cherry));
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--very-light-beige);
+      animation: slideDown 1s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      margin: 2rem auto;
+      padding: 1rem 2rem;
+      max-width: 900px;
+      animation: fadeInUp 1s ease-out forwards;
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--very-light-beige);
+      text-shadow: 0 0 10px var(--light-beige);
+    }
+
+    .gallery-item {
+      background-color: var(--medium-cherry);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      animation: scaleIn 0.5s ease-out forwards;
+      transform: scale(0.9);
+      opacity: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.5);
+      background-color: var(--dark-cherry);
+    }
+
+    canvas, img {
+      border-radius: 6px;
+      max-width: 100%;
+      display: block;
+      margin-top: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      transition: filter 0.3s ease;
+    }
+
+    canvas:hover, img:hover {
+      filter: brightness(1.1);
+    }
+
+    #profile-pic {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border: 3px solid var(--light-beige);
+      border-radius: 50%;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    #profile-pic:hover {
+      border-color: var(--very-light-beige);
+      transform: scale(1.05);
+    }
+
+    footer {
+      background-color: var(--medium-cherry);
+      color: var(--very-light-beige);
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      animation: slideUp 1s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      section {
+        padding: 0.5rem 1rem;
+      }
+      .gallery-item {
+        padding: 0.5rem;
+      }
+      #profile-pic {
+        width: 120px;
+        height: 120px;
+      }
+      .decoration {
+        display: none; /* Hide decorations on mobile for performance */
+      }
+      header.hero {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating images -->
+  <img class="decoration" src="https://placehold.co/50x50.png" alt="Stylized red cherry with dark red color and green stem, floating decoratively in a warm cherry palette environment" />
+  <img class="decoration" src="https://placehold.co/50x50.png" alt="Single red rose flower with delicate petals and green leaves, evoking romance and beauty in a cherry-themed background" />
+  <img class="decoration" src="https://placehold.co/50x50.png" alt="Classic red heart icon, filled and simple outline, symbolizing passion and love in a warm color palette" />
+  <img class="decoration" src="https://placehold.co/50x50.png" alt="Cherry blossom petal in pinkish-red hue, elegant and light, floating in a modern minimalist scene inspired by cherry tones" />
+  <img class="decoration" src="https://placehold.co/50x50.png" alt="Small red apple-shaped fruit, vibrant and glossy, representing freshness and sweetness in a cherry-inspired design" />
+
+  <header class="hero">
+    <h1 class="text-4xl font-bold">Welcome to Queena's Portfolio</h1>
+    <p class="text-lg mt-4">Game Developer & Beginner Programmer in Python</p>
+    <p class="mt-4">Showcasing my skills and projects with a warm cherry-inspired modern minimalist design.</p>
+  </header>
+
+  <section id="about">
+    <h2 class="text-3xl font-semibold">About Me</h2>
+    <p class="mt-4">
+      Hi! I'm a beginner programmer passionate about game development using Python. My skills include creating simple games with libraries like Pygame, scripting automation tasks, and exploring data structures. I'm always learning and experimenting with code to build fun and interactive experiences.
+    </p>
+  </section>
+
+  <section id="biodata">
+    <h2 class="text-3xl font-semibold">Biodata</h2>
+    <div class="flex items-center mt-4">
+      <img id="profile-pic" src="https://placehold.co/150x150.png" alt="Profile picture of Queena Bilqis Azalia, a 16-year-old high school student in 11th grade, smiling confidently with cherry-themed background, warm colors highlighting creativity in coding and game development" />
+      <div class="ml-6">
+        <p class="text-xl"><strong>Name:</strong> Queena Bilqis Azalia</p>
+        <p><strong>Age:</strong> 16 years old</p>
+        <p><strong>Education:</strong> High school, 11th grade</p>
+        <p class="mt-2">I'm passionate about technology, especially game development and programming. Outside of coding, I enjoy exploring creative projects and connecting with like-minded people!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="text-3xl font-semibold">Project Gallery</h2>
+    <div>
+      <div class="gallery-item">
+        <h3 class="text-xl font-bold">Snake Game</h3>
+        <p>A classic snake game built with Python and Pygame. Control the snake to eat food and grow longer while avoiding walls and yourself.</p>
+        <canvas id="snake-canvas" width="300" height="200"></canvas>
+        <p>Use arrow keys to move the snake.</p>
+      </div>
+
+      <div class="gallery-item">
+        <h3 class="text-xl font-bold">Simple Calculator</h3>
+        <p>A beginner Python project for basic arithmetic operations with a clean GUI.</p>
+        <img src="https://placehold.co/300x200?text=Calculator+Screenshot" alt="Simple Calculator UI screenshot" />
+      </div>
+
+      <div class="gallery-item">
+        <h3 class="text-xl font-bold">Astro Man Game</h3>
+        <p>A simple space-themed game where you control an astronaut avoiding obstacles.</p>
+        <canvas id="astro-canvas" width="300" height="200"></canvas>
+        <p>Click to jump over obstacles.</p>
+      </div>
+
+      <div class="gallery-item">
+        <h3 class="text-xl font-bold">Simple Translator</h3>
+        <p>A beginner project that translates text between languages using Python APIs.</p>
+        <img src="https://placehold.co/300x200?text=Translator+UI" alt="Simple Translator UI screenshot" />
+      </div>
+
+      <div class="gallery-item">
+        <h3 class="text-xl font-bold">Screen Pet</h3>
+        <p>A cute desktop pet that moves around your screen, built with Python.</p>
+        <img src="https://placehold.co/300x200?text=Screen+Pet" alt="Screen Pet example" />
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="text-3xl font-semibold">Contact Me</h2>
+    <p class="mt-4">
+      Interested in my work? Reach out via my Instagram: 
+      <a href="https://www.instagram.com/hi_qqueena/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer">hi_qqueena</a>
+    </p>
+    <p>Or, feel free to connect for collaborations or questions about game development and Python!</p>
+  </section>
+
+  <footer>
+    <p>© 2023 Queena's Portfolio. Built with passion for coding.</p>
+  </footer>
+
+  <script>
+    // Snake game canvas demo (simple square in theme colors)
+    const snakeCanvas = document.getElementById('snake-canvas');
+    const snakeCtx = snakeCanvas.getContext('2d');
+    let snakeX = 150, snakeY = 100;
+    snakeCtx.fillStyle = '#e8d8c4'; // very light beige for snake
+    snakeCtx.fillRect(snakeX, snakeY, 20, 20);
+    snakeCtx.strokeStyle = '#561c24'; // dark cherry border
+    snakeCtx.strokeRect(snakeX, snakeY, 20, 20);
+
+    // Astro Man game canvas demo (simple astronaut)
+    const astroCanvas = document.getElementById('astro-canvas');
+    const astroCtx = astroCanvas.getContext('2d');
+
+    function drawAstronaut(x, y) {
+      astroCtx.clearRect(0, 0, astroCanvas.width, astroCanvas.height);
+      astroCtx.fillStyle = '#e8d8c4'; // very light beige
+      astroCtx.beginPath();
+      astroCtx.arc(x, y, 15, 0, Math.PI * 2);
+      astroCtx.fill();
+      astroCtx.strokeStyle = '#561c24'; // dark cherry
+      astroCtx.stroke();
+      // Eyes
+      astroCtx.fillStyle = '#561c24';
+      astroCtx.beginPath();
+      astroCtx.arc(x - 5, y - 3, 3, 0, Math.PI * 2);
+      astroCtx.arc(x + 5, y - 3, 3, 0, Math.PI * 2);
+      astroCtx.fill();
+    }
+
+    let astroY = 180;
+    drawAstronaut(50, astroY);
+
+    astroCanvas.addEventListener('click', () => {
+      let jumpHeight = 50;
+      let jumpUp = true;
+      let jumpY = astroY;
+      let jumpInterval = setInterval(() => {
+        astroCtx.clearRect(0, 0, astroCanvas.width, astroCanvas.height);
+        if (jumpUp) {
+          jumpY -= 5;
+          if (jumpY <= astroY - jumpHeight) jumpUp = false;
+        } else {
+          jumpY += 5;
+          if (jumpY >= astroY) {
+            jumpY = astroY;
+            clearInterval(jumpInterval);
+          }
+        }
+        drawAstronaut(50, jumpY);
+      }, 30);
+    });
+  </script>
+</body>
+</html>
+</content>
+</create_file>
+
+

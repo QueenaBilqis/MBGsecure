@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MBGsecure Dashboard - Badan Gizi Nasional</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #F7F5F0;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(135deg, #002366 0%, #0F52BA 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: radial-gradient(circle at 50% 50%, transparent 30%, #C0B2A0 30%, #C0B2A0 32%, transparent 32%);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .logo-section {
+            padding: 0 25px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-section h2 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-section p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .menu-section {
+            padding: 20px 0;
+        }
+
+        .menu-title {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 25px;
+            margin-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .menu-item.active {
+            border-left: 4px solid #C0B2A0;
+        }
+
+        .menu-item i {
+            margin-right: 12px;
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            margin: 0 25px 20px 25px;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            background: rgba(231, 76, 60, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .logout-btn i {
+            margin-right: 12px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(231, 76, 60, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .header-left h1 {
+            color: #002366;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header-left p {
+            color: #C0B2A0;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            width: 300px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: none;
+            width: 100%;
+            font-size: 14px;
+            color: #002366;
+        }
+
+        .search-box input::placeholder {
+            color: #C0B2A0;
+        }
+
+        .search-box i {
+            color: #C0B2A0;
+            margin-right: 10px;
+        }
+
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: #002366;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            border-color: #0F52BA;
+            transform: translateY(-2px);
+        }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 15px 8px 8px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .user-profile:hover {
+            border-color: #0F52BA;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0F52BA, #002366);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-info {
+            text-align: left;
+        }
+
+        .user-info .name {
+            color: #002366;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info .role {
+            color: #C0B2A0;
+            font-size: 12px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(15, 82, 186, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            color: #C0B2A0;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-icon.blue {
+            background: rgba(15, 82, 186, 0.1);
+            color: #0F52BA;
+        }
+        .stat-icon.green {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+        .stat-icon.orange {
+            background: rgba(230, 126, 34, 0.1);
+            color: #e67e22;
+        }
+        .stat-icon.red {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+
+        .stat-value {
+            color: #002366;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+        .stat-change.positive { color: #2ecc71; }
+        .stat-change.negative { color: #e74c3c; }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            color: #002366;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .chart-menu {
+            color: #C0B2A0;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .chart-container {
+            height: 250px;
+            position: relative;
+        }
+
+        /* Alerts & Table */
+        .alerts-section { margin-bottom: 30px; }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            color: #002366;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .view-all {
+            color: #0F52BA;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .view-all:hover { text-decoration: underline; }
+
+        .alert-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+        }
+        .alert-card.warning { border-left-color: #f39c12; }
+        .alert-card.danger { border-left-color: #e74c3c; }
+
+        .alert-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .alert-icon.warning { background: rgba(243, 156, 18, 0.1); color: #f39c12; }
+        .alert-icon.danger { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
+
+        .alert-content { flex: 1; }
+        .alert-title { color: #002366; font-weight: 600; margin-bottom: 5px; }
+        .alert-description { color: #C0B2A0; font-size: 13px; }
+        .alert-time { color: #C0B2A0; font-size: 12px; }
+
+        .reports-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-group { display: flex; gap: 10px; }
+        .filter-btn {
+            padding: 10px 18px;
+            border: 2px solid rgba(192, 178, 160, 0.2);
+            background: white;
+            border-radius: 10px;
+            color: #002366;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            border-color: #0F52BA;
+            color: #0F52BA;
+        }
+
+        .reports-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .reports-table th {
+            text-align: left;
+            padding: 15px;
+            color: #002366;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(247, 245, 240, 0.5);
+        }
+        .reports-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid rgba(192, 178, 160, 0.1);
+            color: #002366;
+            font-size: 14px;
+        }
+        .reports-table tr:hover { background: rgba(15, 82, 186, 0.02); }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-badge.pending { background: rgba(243, 156, 18, 0.1); color: #f39c12; }
+        .status-badge.approved { background: rgba(46, 204, 113, 0.1); color: #2ecc71; }
+        .status-badge.rejected { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
+
+        .action-btns { display: flex; gap: 8px; }
+        .action-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .action-btn.approve { background: rgba(46, 204, 113, 0.1); color: #2ecc71; }
+        .action-btn.approve:hover { background: #2ecc71; color: white; }
+        .action-btn.reject { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
+        .action-btn.reject:hover { background: #e74c3c; color: white; }
+        .action-btn.view { background: rgba(15, 82, 186, 0.1); color: #0F52BA; }
+        .action-btn.view:hover { background: #0F52BA; color: white; }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content { margin-left: 0; }
+            #menu-toggle {
+                display: block;
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                z-index: 200;
+                font-size: 24px;
+                color: #002366;
+            }
+        }
+        #menu-toggle {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <div id="menu-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <!-- Bagian atas -->
+        <div>
+            <div class="logo-section" style="padding:0 25px 15px;">
+                <h2><i class="fas fa-shield-alt"></i> MBGsecure</h2>
+                <p>Badan Gizi Nasional</p>
+            </div>
+
+            <div class="menu-section" style="padding:10px 0;">
+                <div class="menu-title">Menu Utama</div>
+                <a href="#" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-utensils"></i> Distribusi Makanan
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-school"></i> Program Sekolah
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-line"></i> Laporan Kualitas
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-file-signature"></i> Verifikasi SPPG
+                    <span class="notification-badge">12</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-exclamation-triangle"></i> Peringatan
+                    <span class="notification-badge">5</span>
+                </a>
+            </div>
+
+            <div class="menu-section" style="padding:10px 0;">
+                <div class="menu-title">Data & Analisis</div>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-file-alt"></i> Laporan Nasional
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-chart-bar"></i> Statistik
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-archive"></i> Arsip Data
+                </a>
+            </div>
+        </div>
+        <!-- Bagian bawah: logout -->
+        <a href="#" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Keluar
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-left">
+                <h1>Selamat Datang, Admin BGN</h1>
+                <p>Berikut adalah ringkasan data program MBG hari ini. </p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari data..."/>
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">5</span>
+                </div>
+                <div class="user-profile" id="userProfile">
+                        <div class="user-avatar">
+                            <img src="Logo/Badan gizi nasional.jpeg" alt="Admin BGN" style="width:100%;height:100%;border-radius:8px;object-fit:cover;">
+                        </div>
+                        <div class="user-info">
+                            <div class="name">Admin BGN</div>
+                            <div class="role">Administrator</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">Total Distribusi Makanan</div></div>
+                    <div class="stat-icon blue"><i class="fas fa-utensils"></i></div>
+                </div>
+                <div class="stat-value">1.245.678</div>
+                <div class="stat-change positive"><i class="fas fa-arrow-up"></i> +12.5% dari minggu lalu</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">Sekolah Terdaftar</div></div>
+                    <div class="stat-icon green"><i class="fas fa-school"></i></div>
+                </div>
+                <div class="stat-value">8.456</div>
+                <div class="stat-change positive"><i class="fas fa-arrow-up"></i> +5.2% dari minggu lalu</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">Tingkat Kepatuhan</div></div>
+                    <div class="stat-icon orange"><i class="fas fa-check-circle"></i></div>
+                </div>
+                <div class="stat-value">87.3%</div>
+                <div class="stat-change negative"><i class="fas fa-arrow-down"></i> -2.1% dari minggu lalu</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div><div class="stat-title">SPPG Bermasalah</div></div>
+                    <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                </div>
+                <div class="stat-value">23</div>
+                <div class="stat-change negative"><i class="fas fa-arrow-up"></i> +8 dari minggu lalu</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Distribusi Makanan per Kota</div>
+                    <div class="chart-menu"><i class="fas fa-ellipsis-v"></i></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <div class="chart-title">Kualitas Gizi Makanan</div>
+                    <div class="chart-menu"><i class="fas fa-ellipsis-v"></i></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="nutritionChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="alerts-section">
+            <div class="section-header">
+                <div class="section-title">Peringatan Penting</div>
+                <a href="#" class="view-all">Lihat Semua →</a>
+            </div>
+            <div class="alert-card danger">
+                <div class="alert-icon danger"><i class="fas fa-exclamation-circle"></i></div>
+                <div class="alert-content">
+                    <div class="alert-title">SPPG Surabaya Timur - Kualitas Makanan Menurun</div>
+                    <div class="alert-description">Laporan menunjukkan penurunan kualitas gizi makanan selama 3 hari berturut-turut. Perlu tindakan segera.</div>
+                </div>
+                <div class="alert-time">2 jam lalu</div>
+            </div>
+            <div class="alert-card warning">
+                <div class="alert-icon warning"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="alert-content">
+                    <div class="alert-title">SPPG Malang Selatan - Keterlambatan Laporan</div>
+                    <div class="alert-description">Belum melaporkan distribusi makanan untuk 5 hari terakhir.</div>
+                </div>
+                <div class="alert-time">5 jam lalu</div>
+            </div>
+        </div>
+
+        <!-- Reports Table -->
+        <div class="reports-section">
+            <div class="table-header">
+                <div class="section-title">Laporan SPPG Menunggu Persetujuan</div>
+                <div class="filter-group">
+                    <button class="filter-btn"><i class="fas fa-filter"></i> Filter</button>
+                    <button class="filter-btn"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            <table class="reports-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama SPPG</th>
+                        <th>Provinsi</th>
+                        <th>Tanggal Laporan</th>
+                        <th>Jenis Laporan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="reportsTableBody">
+                    <tr data-id="1">
+                        <td>1</td>
+                        <td>SPPG Banyuwangi</td>
+                        <td>Jawa Timur</td>
+                        <td>06/11/2025 14:30</td>
+                        <td>Distribusi Harian</td>
+                        <td><span class="status-badge pending">Menunggu</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn view"><i class="fas fa-eye"></i> Lihat</button>
+                                <button class="action-btn approve"><i class="fas fa-check"></i> Setujui</button>
+                                <button class="action-btn reject"><i class="fas fa-times"></i> Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-id="2">
+                        <td>2</td>
+                        <td>SPPG Kediri</td>
+                        <td>Jawa Timur</td>
+                        <td>06/11/2025 13:15</td>
+                        <td>Kualitas Gizi</td>
+                        <td><span class="status-badge pending">Menunggu</span></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="action-btn view"><i class="fas fa-eye"></i> Lihat</button>
+                                <button class="action-btn approve"><i class="fas fa-check"></i> Setujui</button>
+                                <button class="action-btn reject"><i class="fas fa-times"></i> Tolak</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // --- Chart.js: Distribusi Makanan per Kota ---
+        const ctx1 = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Malang', 'Surabaya', 'Jember', 'Kediri', 'Jombang'],
+                datasets: [{
+                    label: 'Jumlah Distribusi',
+                    data: [250000, 220000, 180000, 150000, 100000],
+                    backgroundColor: [
+                        'rgba(15, 82, 186, 0.7)',
+                        'rgba(26, 188, 156, 0.7)',
+                        'rgba(241, 196, 15, 0.7)',
+                        'rgba(230, 126, 34, 0.7)',
+                        'rgba(155, 89, 182, 0.7)'
+                    ],
+                    borderColor: [
+                        '#0F52BA',
+                        '#1ABC9C',
+                        '#F1C40F',
+                        '#E67E22',
+                        '#9B59B6'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#C0B2A0' },
+                        grid: { color: 'rgba(192, 178, 160, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#002366' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- Chart.js: Kualitas Gizi ---
+        const ctx2 = document.getElementById('nutritionChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                datasets: [{
+                    label: 'Skor Kualitas Gizi (Rata-rata)',
+                    data: [85, 87, 90, 88, 82, 79],
+                    borderColor: '#0F52BA',
+                    backgroundColor: 'rgba(15, 82, 186, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 70,
+                        max: 100,
+                        ticks: { color: '#C0B2A0' },
+                        grid: { color: 'rgba(192, 178, 160, 0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#002366' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- Interaktivitas ---
+        document.addEventListener('DOMContentLoaded', function () {
+            // Toggle sidebar di mobile
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('active');
+                });
+            }
+
+            // Dropdown profil (placeholder)
+            const userProfile = document.getElementById('userProfile');
+            if (userProfile) {
+                userProfile.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    alert('Menu profil akan segera hadir!');
+                });
+            }
+
+            // Aksi tombol tabel
+            document.querySelectorAll('.action-btn.approve').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const row = this.closest('tr');
+                    const statusBadge = row.querySelector('.status-badge');
+                    if (confirm('Setujui laporan ini?')) {
+                        statusBadge.textContent = 'Disetujui';
+                        statusBadge.className = 'status-badge approved';
+                        this.disabled = true;
+                        row.querySelector('.action-btn.reject').disabled = true;
+                        alert('Laporan disetujui.');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.action-btn.reject').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const row = this.closest('tr');
+                    const statusBadge = row.querySelector('.status-badge');
+                    if (confirm('Tolak laporan ini?')) {
+                        statusBadge.textContent = 'Ditolak';
+                        statusBadge.className = 'status-badge rejected';
+                        this.disabled = true;
+                        row.querySelector('.action-btn.approve').disabled = true;
+                        alert('Laporan ditolak.');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.action-btn.view').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    alert('Fitur detail laporan akan segera hadir.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
